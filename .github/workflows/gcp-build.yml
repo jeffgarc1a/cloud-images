@@ -93,7 +93,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/gcp-build-steps
+      - uses: $/.github/actions/gcp-build-steps
         name: ${{ inputs.version_major }} gcp-x86_64 image
         with:
           variant: ${{ inputs.version_major }}
@@ -164,7 +164,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/gcp-build-steps
+      - uses: $/.github/actions/gcp-build-steps
         name: ${{ inputs.version_major }} gcp-aarch64 image
         with:
           variant: ${{ inputs.version_major }}

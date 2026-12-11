@@ -97,7 +97,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ matrix.variant }} hyperv-x86_64 image
         with:
           type: hyperv

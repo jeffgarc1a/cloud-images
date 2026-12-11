@@ -140,7 +140,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - uses: ./.github/actions/gencloud-test-steps
+      - uses: $/.github/actions/gencloud-test-steps
         with:
           image_url:             ${{ inputs.image_url }}
           image_filename:        ${{ needs.init-data.outputs.image_filename }}
@@ -169,7 +169,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - uses: ./.github/actions/gencloud-test-steps
+      - uses: $/.github/actions/gencloud-test-steps
         with:
           image_url:             ${{ inputs.image_url }}
           image_filename:        ${{ needs.init-data.outputs.image_filename }}

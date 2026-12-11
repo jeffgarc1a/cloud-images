@@ -150,7 +150,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/gcp-build-steps
+      - uses: $/.github/actions/gcp-build-steps
         name: ${{ inputs.version_major }} gcp-x86_64 image
         with:
           variant: ${{ inputs.version_major }}
@@ -222,7 +222,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/gcp-build-steps
+      - uses: $/.github/actions/gcp-build-steps
         name: ${{ inputs.version_major }} gcp-aarch64 image
         with:
           variant: ${{ inputs.version_major }}
@@ -323,7 +323,7 @@ jobs:
       run: zstd -d -c cit-image.tar.zst | docker load
 
     - name: 'Run Google cloud-image-testing tests which are hard-coded to specific shapes'
-      uses: ./.github/actions/cit-run-with-retry
+      uses: $/.github/actions/cit-run-with-retry
       with:
         image: "${{ needs.init-data.outputs.image_path }}${{ matrix.arch == 'aarch64' && '-arm64' || '' }}"
         # cvm also pins its own zone (us-central1-a), so running it per shape
@@ -426,7 +426,7 @@ jobs:
       run: zstd -d -c cit-image.tar.zst | ${{ env.docker_cmd }} load
 
     - name: 'Run Google cloud-image-testing tests on ${{ matrix.shape }}'
-      uses: ./.github/actions/cit-run-with-retry
+      uses: $/.github/actions/cit-run-with-retry
       with:
         runtime: ${{ env.docker_cmd }}
         image: ${{ needs.init-data.outputs.image_path }}
@@ -508,7 +508,7 @@ jobs:
 
     - name: 'Run Google cloud-image-testing tests on ${{ matrix.shape }}'
       if: steps.checker.outputs.skip != 'true'
-      uses: ./.github/actions/cit-run-with-retry
+      uses: $/.github/actions/cit-run-with-retry
       with:
         image: "${{ needs.init-data.outputs.image_path }}-arm64"
         filter: '^(livemigrate|suspendresume|loadbalancer|guestagent|hostnamevalidation|imageboot|licensevalidation|security|hotattach|packagevalidation|ssh|metadata)$'

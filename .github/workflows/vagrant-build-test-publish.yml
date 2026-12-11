@@ -354,7 +354,7 @@ jobs:
           echo "${expected}  ${VBOX_GA_ISO}" | sha256sum -c -
           ls -la "${VBOX_GA_ISO}"
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ matrix.variant }} ${{ matrix.matrix_gh }} image
         with:
           type: ${{ env.type }}
@@ -489,7 +489,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ matrix.variant }} ${{ matrix.matrix_sh }} image
         with:
           type: ${{ env.type }}

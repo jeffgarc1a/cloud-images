@@ -93,7 +93,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ inputs.version_major }} oci-x86_64 image
         with:
           type: oci
@@ -171,7 +171,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ inputs.version_major }} oci-aarch64 image
         with:
           type: oci

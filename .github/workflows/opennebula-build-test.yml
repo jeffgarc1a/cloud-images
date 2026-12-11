@@ -128,7 +128,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ matrix.variant }} opennebula-x86_64 image
         with:
           type: opennebula
@@ -149,7 +149,7 @@ jobs:
         env:
           PACKER_GITHUB_API_TOKEN: ${{ secrets.GIT_HUB_TOKEN }}
 
-      - uses: ./.github/actions/opennebula-test-steps
+      - uses: $/.github/actions/opennebula-test-steps
         name: Test ${{ matrix.variant }} opennebula-x86_64 image
         with:
           image_file: ${{ env.IMAGE_FILE }}
@@ -226,7 +226,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ inputs.version_major }} opennebula-aarch64 image
         with:
           type: opennebula
@@ -247,7 +247,7 @@ jobs:
         env:
           PACKER_GITHUB_API_TOKEN: ${{ secrets.GIT_HUB_TOKEN }}
 
-      - uses: ./.github/actions/opennebula-test-steps
+      - uses: $/.github/actions/opennebula-test-steps
         name: Test ${{ inputs.version_major }} opennebula-aarch64 image
         with:
           image_file: ${{ env.IMAGE_FILE }}

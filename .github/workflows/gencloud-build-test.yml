@@ -160,7 +160,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ matrix.variant }} ${{ matrix.subtype }}-x86_64 image
         with:
           type: ${{ matrix.subtype }}
@@ -181,7 +181,7 @@ jobs:
         env:
           PACKER_GITHUB_API_TOKEN: ${{ secrets.GIT_HUB_TOKEN }}
 
-      - uses: ./.github/actions/gencloud-test-steps
+      - uses: $/.github/actions/gencloud-test-steps
         name: Test ${{ matrix.variant }} ${{ matrix.subtype }}-x86_64 image
         with:
           image_file: ${{ env.IMAGE_FILE }}
@@ -225,7 +225,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ inputs.version_major }} gencloud-s390x image
         with:
           type: gencloud
@@ -288,7 +288,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ inputs.version_major }} ${{ matrix.subtype }}-aarch64 image
         with:
           type: ${{ matrix.subtype }}
@@ -309,7 +309,7 @@ jobs:
         env:
           PACKER_GITHUB_API_TOKEN: ${{ secrets.GIT_HUB_TOKEN }}
 
-      - uses: ./.github/actions/gencloud-test-steps
+      - uses: $/.github/actions/gencloud-test-steps
         name: Test ${{ inputs.version_major }} ${{ matrix.subtype }}-aarch64 image
         # needs /dev/kvm for aarch64: only on the arm64 runner (see runs-on)
         if: ${{ github.repository_owner == 'AlmaLinux' }}
@@ -360,7 +360,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ inputs.version_major }} ${{ matrix.subtype }}-ppc64le image
         with:
           type: ${{ matrix.subtype }}

@@ -185,7 +185,7 @@ jobs:
       run: zstd -d -c cit-image.tar.zst | docker load
 
     - name: 'Run Google cloud-image-testing tests which are hard-coded to specific shapes'
-      uses: ./.github/actions/cit-run-with-retry
+      uses: $/.github/actions/cit-run-with-retry
       with:
         image: "${{ needs.init-data.outputs.image_path }}${{ inputs.image_override == '' && matrix.arch == 'aarch64' && '-arm64' || '' }}"
         # cvm also pins its own zone (us-central1-a), so running it per shape
@@ -340,7 +340,7 @@ jobs:
       run: zstd -d -c cit-image.tar.zst | ${{ env.docker_cmd }} load
 
     - name: 'Run Google cloud-image-testing tests on ${{ matrix.shape }}'
-      uses: ./.github/actions/cit-run-with-retry
+      uses: $/.github/actions/cit-run-with-retry
       with:
         runtime: ${{ env.docker_cmd }}
         image: ${{ needs.init-data.outputs.image_path || inputs.image_override }}
@@ -444,7 +444,7 @@ jobs:
 
     - name: 'Run Google cloud-image-testing tests on ${{ matrix.shape }}'
       if: steps.checker.outputs.skip != 'true'
-      uses: ./.github/actions/cit-run-with-retry
+      uses: $/.github/actions/cit-run-with-retry
       with:
         image: "${{ needs.init-data.outputs.image_path || inputs.image_override }}${{ inputs.image_override == '' && '-arm64' || '' }}"
         # `network` removed — too inconsistent (flaky pass/fail across reruns).

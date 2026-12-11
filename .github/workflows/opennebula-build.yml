@@ -103,7 +103,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ matrix.variant }} opennebula-x86_64 image
         with:
           type: opennebula
@@ -181,7 +181,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ inputs.version_major }} opennebula-aarch64 image
         with:
           type: opennebula

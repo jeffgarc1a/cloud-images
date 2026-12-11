@@ -157,7 +157,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ inputs.version_major }} azure-x86_64 image
         with:
           type: azure
@@ -178,7 +178,7 @@ jobs:
         env:
           PACKER_GITHUB_API_TOKEN: ${{ secrets.GIT_HUB_TOKEN }}
 
-      - uses: ./.github/actions/azure-gallery-steps
+      - uses: $/.github/actions/azure-gallery-steps
         name: Release ${{ inputs.version_major }} azure-x86_64 image to Gallery
         if: ${{ inputs.release_to_gallery }}
         with:
@@ -262,7 +262,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ inputs.version_major }} azure-aarch64 image
         with:
           type: azure
@@ -283,7 +283,7 @@ jobs:
         env:
           PACKER_GITHUB_API_TOKEN: ${{ secrets.GIT_HUB_TOKEN }}
 
-      - uses: ./.github/actions/azure-gallery-steps
+      - uses: $/.github/actions/azure-gallery-steps
         name: Release ${{ inputs.version_major }} azure-aarch64 image to Gallery
         if: ${{ inputs.release_to_gallery }}
         with:
@@ -326,7 +326,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/shared-steps
+      - uses: $/.github/actions/shared-steps
         name: ${{ inputs.version_major }}-64k azure-aarch64 image
         with:
           type: azure
@@ -347,7 +347,7 @@ jobs:
         env:
           PACKER_GITHUB_API_TOKEN: ${{ secrets.GIT_HUB_TOKEN }}
 
-      - uses: ./.github/actions/azure-gallery-steps
+      - uses: $/.github/actions/azure-gallery-steps
         name: Release ${{ inputs.version_major }}-64k azure-aarch64 image to Gallery
         if: ${{ inputs.release_to_gallery }}
         with:
@@ -401,7 +401,7 @@ jobs:
             echo "eligible=$(jq -r '.marketplace_eligible' "${f}")"
           } >> "$GITHUB_OUTPUT"
 
-      - uses: ./.github/actions/azure-test-steps
+      - uses: $/.github/actions/azure-test-steps
         name: Test ${{ steps.manifest.outputs.test_path }}
         with:
           compute_gallery_path: ${{ steps.manifest.outputs.test_path }}
@@ -447,7 +447,7 @@ jobs:
             echo "eligible=$(jq -r '.marketplace_eligible' "${f}")"
           } >> "$GITHUB_OUTPUT"
 
-      - uses: ./.github/actions/azure-test-steps
+      - uses: $/.github/actions/azure-test-steps
         name: Test ${{ steps.manifest.outputs.test_path }}
         with:
           compute_gallery_path: ${{ steps.manifest.outputs.test_path }}
@@ -493,7 +493,7 @@ jobs:
             echo "eligible=$(jq -r '.marketplace_eligible' "${f}")"
           } >> "$GITHUB_OUTPUT"
 
-      - uses: ./.github/actions/azure-test-steps
+      - uses: $/.github/actions/azure-test-steps
         name: Test ${{ steps.manifest.outputs.test_path }}
         with:
           compute_gallery_path: ${{ steps.manifest.outputs.test_path }}
@@ -518,7 +518,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/azure-marketplace-steps
+      - uses: $/.github/actions/azure-marketplace-steps
         name: Publish ${{ needs.test-x86_64.outputs.image_file }} to Marketplace
         with:
           image_blob_url: ${{ needs.test-x86_64.outputs.blob_url }}
@@ -548,7 +548,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/azure-marketplace-steps
+      - uses: $/.github/actions/azure-marketplace-steps
         name: Publish ${{ needs.test-aarch64.outputs.image_file }} to Marketplace
         with:
           image_blob_url: ${{ needs.test-aarch64.outputs.blob_url }}
@@ -576,7 +576,7 @@ jobs:
       - name: Checkout ${{ github.action_repository }}
         uses: actions/checkout@v6
 
-      - uses: ./.github/actions/azure-marketplace-steps
+      - uses: $/.github/actions/azure-marketplace-steps
         name: Publish ${{ needs.test-aarch64-64k.outputs.image_file }} to Marketplace
         with:
           image_blob_url: ${{ needs.test-aarch64-64k.outputs.blob_url }}
